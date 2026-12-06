@@ -6,22 +6,22 @@
 # Contact: www.anulum.li | protoscience@anulum.li
 # SCPN ICF Impact Core — repository header artwork generator
 
-"""Generate the three README header images (1280x640) for this repository.
+"""Generate the two alternative header images (1280x640) for this repository.
 
-Every image is original generated artwork derived from this repository's
-own domain surface — the hypervelocity projectile on its target, the
-velocity entry gate the configuration model checks, and the
-momentum-to-implosion chain. The right-hand text panel states only
-facts backed by the repository itself.
+Both images are original generated artwork derived from this repository's
+own domain surface — the velocity entry gate the configuration model
+checks and the momentum-to-implosion chain. The right-hand text panel
+states only facts backed by the repository itself.
 
 Outputs (written next to this script):
 
-- ``repo_header.png`` — the launcher, projectile and impact-shock
-  target (used by ``README.md``).
 - ``repo_header_velocity_gate.png`` — the printed entry-scale threshold
   with flagged and accepted regions.
 - ``repo_header_momentum_chain.png`` — launch, free flight, impact and
   implosion as a sequence.
+
+The README header image ``repo_header.png`` is supplied artwork, described
+by ``repo_header.xmp``; this script does not write it.
 
 Generation-time tooling only: requires ``numpy`` and ``matplotlib``,
 which are deliberately not part of the pinned development lock. Run as
@@ -207,119 +207,6 @@ def _target_glow(
         cmap=_glow_cmap(),
         alpha=0.95,
     )
-
-
-def generate_projectile_device() -> None:
-    """Generate ``repo_header.png``: launcher, projectile and target."""
-    plt = _pyplot()
-    fig = plt.figure(figsize=(WIDTH_IN, HEIGHT_IN), dpi=DPI, facecolor=BG)
-    ax = _art_axes(fig)
-    ax.set_xlim(0, 10)
-    ax.set_ylim(-2.6, 2.6)
-
-    for stage_x in (0.8, 1.7, 2.6):
-        ax.add_patch(
-            plt.Rectangle(
-                (stage_x - 0.22, -0.55),
-                0.44,
-                1.1,
-                fill=False,
-                ec=STEEL,
-                lw=1.7,
-                alpha=0.85,
-            )
-        )
-    ax.text(
-        1.7,
-        0.95,
-        "launcher stages",
-        color="#667799",
-        fontsize=8,
-        fontfamily="monospace",
-        ha="center",
-        alpha=0.9,
-    )
-
-    streaks = ((-0.22, 1.9, 0.35), (0.0, 2.6, 0.55), (0.22, 1.9, 0.35))
-    for offset, length, alpha in streaks:
-        ax.plot(
-            [5.4 - length, 5.4],
-            [offset, offset],
-            color=GOLD,
-            lw=1.6,
-            alpha=alpha,
-        )
-    ax.add_patch(
-        plt.Polygon(
-            [[5.35, -0.3], [5.35, 0.3], [6.05, 0.0]],
-            closed=True,
-            fill=True,
-            fc=GOLD,
-            ec=GOLD,
-            alpha=0.95,
-        )
-    )
-    ax.text(
-        5.35,
-        -0.72,
-        "macroscopic projectile",
-        color=GOLD,
-        fontsize=8,
-        fontfamily="monospace",
-        ha="center",
-        alpha=0.95,
-    )
-    ax.text(
-        4.35,
-        0.55,
-        "hypervelocity flight",
-        color="#99bbdd",
-        fontsize=7.5,
-        fontfamily="monospace",
-        ha="center",
-        alpha=0.9,
-    )
-
-    _target_glow(ax, 7.9, 0.0, 0.42, 1.15)
-    theta = np.linspace(0.0, 2.0 * np.pi, 200)
-    ax.plot(
-        7.9 + 0.42 * np.cos(theta),
-        0.42 * np.sin(theta),
-        color=CYAN,
-        lw=1.9,
-        alpha=0.95,
-    )
-    for radius, alpha in ((0.62, 0.7), (0.82, 0.5), (1.02, 0.3)):
-        arc = np.linspace(-0.85, 0.85, 100)
-        ax.plot(
-            7.9 - radius * np.cos(arc * 0.9),
-            radius * np.sin(arc),
-            color="white",
-            lw=1.0,
-            alpha=alpha,
-        )
-    ax.text(
-        6.7,
-        -1.45,
-        "impact shock · kinetic energy to compression",
-        color="white",
-        fontsize=7.5,
-        fontfamily="monospace",
-        ha="center",
-        alpha=0.8,
-    )
-
-    ax.text(
-        5.0,
-        -2.35,
-        "stored momentum, delivered in one shot",
-        color="#445566",
-        fontsize=8,
-        fontfamily="monospace",
-        ha="center",
-    )
-    _text_panel(fig, "Kinetic Energy As The Driver")
-    _save(fig, plt, "repo_header.png")
 
 
 def generate_velocity_gate() -> None:
@@ -551,6 +438,5 @@ def generate_momentum_chain() -> None:
 
 
 if __name__ == "__main__":
-    generate_projectile_device()
     generate_velocity_gate()
     generate_momentum_chain()
