@@ -59,7 +59,7 @@ origin, with no standoff, because none is printed.
 ### What is drawn and what is not
 
 | Scheme | Bodies | Frame |
-|---|---|---|
+| --- | --- | --- |
 | `plane` | `driver_plate`, `fuel_slab` | z along the plate's travel; origin at the impact face |
 | `convergent` | `fuel_sphere` | z is the tessellation's polar axis and carries no physical meaning |
 

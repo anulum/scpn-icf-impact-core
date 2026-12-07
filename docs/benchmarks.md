@@ -17,7 +17,7 @@ IEEE-754 binary64 on the Python floor (lengths in cm, densities in g/cm³,
 masses in mg, energies in MJ):
 
 | Module | Kernels | Operations |
-|---|---|---|
+| --- | --- | --- |
 | `physics/projectile.py` | plate areal density, thickness and energy per area | `* /` |
 | `physics/fuel.py` | D-T specific energy from CODATA 2022 masses, ideal-gas density, slab and sphere masses `4/3 pi rho r^3`, areal densities, full-burn energy | `* / +`, `pi`, **`pow`** (cube) |
 | `physics/compression.py` | compression ratio, planar compressed thickness, spherical compressed radius and density ratio `f^3` | `* /`, **`pow`** (cube) |
@@ -52,14 +52,14 @@ performance measurement. Parameters: 20000 closed-form points and
 ### `closed_forms` (plate, fuel, compression and burn closed forms per point)
 
 | Backend | P50 µs/point | P95 µs/point | P99 µs/point | mean µs/point | throughput points/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API) | 3.314 | 3.469 | 3.505 | 3.087 | 301776 | measured |
 | `rust_native` | — | — | — | — | — | unavailable: no native crate |
 
 ### `level0_record` (composed record with canonical bytes per point)
 
 | Backend | P50 µs/record | P95 µs/record | P99 µs/record | mean µs/record | throughput records/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API) | 81.177 | 100.482 | 102.772 | 79.021 | 12319 | measured |
 | `rust_native` | — | — | — | — | — | unavailable: no native crate |
 

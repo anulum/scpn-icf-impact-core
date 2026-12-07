@@ -41,7 +41,7 @@ with no answer.
 ## The two tiers
 
 | Tier | Schema | Built by |
-|---|---|---|
+| --- | --- | --- |
 | G1, tessellated | `scpn.impact-icf-3d-model.v1` | `build_plane_model`, `build_convergent_model` |
 | G2, B-rep | `scpn.impact-icf-cad-model.v1` | `build_plane_cad`, `build_convergent_cad` |
 
@@ -54,7 +54,7 @@ Length is the metre and the handedness is right in both schemes. The
 frames differ, because the schemes do.
 
 | Scheme | Axis | Origin |
-|---|---|---|
+| --- | --- | --- |
 | `plane` | `z` along the plate's direction of travel | the impact face |
 | `convergent` | `z` is the tessellation's polar axis and carries **no** physical meaning | the centre of the target |
 
@@ -71,7 +71,7 @@ centimetres to metres once, at `CENTIMETRE_M`, and nowhere else.
 ## The bodies
 
 | Scheme | Body | Role | Material token | Extent |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | `plane` | `driver_plate` | `driver` | `uranium_plate` | square face, `z` from `−t` to `0` |
 | `plane` | `fuel_slab` | `fuel` | `fuel_gas` | square face, `z` from `0` to the declared thickness |
 | `convergent` | `fuel_sphere` | `fuel` | `solid_fuel_ice` | the configuration's target radius |
@@ -81,7 +81,7 @@ The order is fixed and both tiers refuse any other.
 ## Where each dimension comes from
 
 | Dimension | Source |
-|---|---|
+| --- | --- |
 | square face, both plane bodies | **printed**: a 1 cm × 1 cm cross-section |
 | plate thickness | **computed** from the configuration's plate mass, the declared face area and the declared material density, by the level-0 relations that own them; floors to the printed 2.7e-3 cm |
 | target fuel thickness | **declared** in `SchemeDeclaration`, from the printed 1 cm |
@@ -94,7 +94,7 @@ from the same declaration cannot disagree about it.
 ## Resolutions
 
 | Scheme | Segments | Rings | Linear deflection | Angular deflection |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | `plane` | — | — | `1e-6 m`, bounds nothing | `0.3 rad`, bounds nothing |
 | `convergent` | 8 | 33 | `2e-7 m` | `0.3 rad` |
 
