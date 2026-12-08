@@ -26,11 +26,9 @@ SCPN-ICF-IMPACT-CORE — README illustration metadata
           <rdf:li>SCPN-ICF-IMPACT-CORE</rdf:li>
           <rdf:li>SCPN Reactor Systems</rdf:li>
           <rdf:li>fusion device</rdf:li>
-          <rdf:li>AI-generated scientific illustration</rdf:li>
         </rdf:Bag>
       </dc:subject>
       <dc:identifier>urn:sha256:2e4b6acad8506501c0009fec58c1ffedfa53e83d8dad649033ea53fa4770b189</dc:identifier>
-      <dc:source>Original illustration urn:sha256:278737c95b3e9e7d2480e3b4f2f7eb6ab6a1cfea436c7ce13f76432f28475210. Official white emblem urn:sha256:eb41d4bdf105d2deca838c3acb482d6966015824fe8d448a7da0b5f27c5fa596.</dc:source>
       <dc:type>Illustration</dc:type>
       <dc:format>image/png</dc:format>
     </rdf:Description>
