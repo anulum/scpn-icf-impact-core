@@ -85,6 +85,8 @@ from scpn_icf_impact_core.geometry import (
     plane_extents_m,
 )
 
+pytestmark = pytest.mark.cad
+
 #: Relative error deliberately introduced into a reference prism, to
 #: prove the planar tolerance still refuses something. One part in ten
 #: thousand is twelve orders above the tolerance and eight orders below

@@ -42,37 +42,36 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Final
 
-ROOT: Final = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-
-from scpn_icf_impact_core.configuration import (  # noqa: E402
+from scpn_icf_impact_core.configuration import (
     DeviceConfiguration,
     RegistryBinding,
 )
-from scpn_icf_impact_core.parameters import (  # noqa: E402
+from scpn_icf_impact_core.parameters import (
     Projectile,
     TargetDeclaration,
 )
-from scpn_icf_impact_core.physics import (  # noqa: E402
+from scpn_icf_impact_core.physics import (
     FuelDeclaration,
     ProjectileDeclaration,
     SchemeDeclaration,
     level0_physics,
 )
-from scpn_icf_impact_core.physics.compression import (  # noqa: E402
+from scpn_icf_impact_core.physics.compression import (
     planar_compressed_thickness_cm,
     spherical_compressed_radius_cm,
 )
-from scpn_icf_impact_core.physics.fuel import (  # noqa: E402
+from scpn_icf_impact_core.physics.fuel import (
     full_burn_energy_mj,
     slab_mass_mg,
     sphere_mass_mg,
 )
-from scpn_icf_impact_core.physics.projectile import (  # noqa: E402
+from scpn_icf_impact_core.physics.projectile import (
     areal_density_g_cm2,
     energy_per_area_mj_per_cm2,
     plate_thickness_cm,
 )
+
+ROOT: Final = Path(__file__).resolve().parents[1]
 
 SCHEMA: Final = "scpn-icf-impact-core.level0-physics-benchmark.v1"
 NATIVE_STATUS: Final = (
@@ -248,7 +247,7 @@ def provenance() -> dict[str, Any]:
     if git is not None:
         with contextlib.suppress(OSError):
             # A fixed argument vector with the resolved executable; no shell.
-            commit = subprocess.run(  # noqa: S603
+            commit = subprocess.run(
                 [git, "rev-parse", "HEAD"],
                 cwd=ROOT,
                 capture_output=True,

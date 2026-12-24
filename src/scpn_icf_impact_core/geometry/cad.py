@@ -446,8 +446,10 @@ def _compose(
     segments
         Reference segment count; ignored by the library for a body
         without curvature.
-    linear_deflection_m, angular_deflection_rad
-        Mesher deflections.
+    linear_deflection_m
+        Largest chord distance to the true surface, in metres.
+    angular_deflection_rad
+        Largest angle between adjacent facet normals, in radians.
 
     Returns
     -------
@@ -494,8 +496,11 @@ def _step_extras(
         Validated impact-ICF configuration.
     assembly
         The assembly being exported.
-    projectile_digest_sha256, scheme_digest_sha256
-        Digests of the declarations the scheme consumes, or ``None``.
+    projectile_digest_sha256
+        Digest of the projectile declaration, or ``None`` when the scheme
+        does not consume one.
+    scheme_digest_sha256
+        Digest of the scheme declaration, or ``None`` likewise.
 
     Returns
     -------
@@ -535,12 +540,15 @@ def build_plane_cad(
         Declared plate material and the face it presents.
     scheme
         Declared dimensions supplying the target's fuel thickness.
-    linear_deflection_m, angular_deflection_rad
-        Mesher deflections. **Neither bounds anything here**: both
-        bodies are prisms and are faceted exactly at every value the
-        back-end accepts. They remain parameters because the mesher
-        requires them, and the record carries them so that a reader
-        knows what was asked of the back-end.
+    linear_deflection_m
+        Largest chord distance to the true surface, in metres.
+        **It bounds nothing here**: both bodies are prisms and are
+        faceted exactly at every value the back-end accepts. It remains
+        a parameter because the mesher requires it, and the record
+        carries it so that a reader knows what was asked of the back-end.
+    angular_deflection_rad
+        Largest angle between adjacent facet normals, in radians.
+        It bounds nothing here either, and is kept for the same reason.
 
     Returns
     -------
@@ -634,11 +642,14 @@ def build_convergent_cad(
         Segment count of the tier-G1 reference mesh of the comparison.
     rings
         Polar steps of the profile, shared by both tiers.
-    linear_deflection_m, angular_deflection_rad
-        Mesher deflections of the faceting comparison. Unlike the plane
-        scheme, both are load-bearing here: the linear one sets the
-        bound the measured deficit is checked against, and the angular
-        one sets the deficit itself once it falls below the plateau.
+    linear_deflection_m
+        Largest chord distance to the true surface, in metres.
+        Unlike in the plane scheme it is load-bearing: it sets the bound
+        the measured deficit is checked against.
+    angular_deflection_rad
+        Largest angle between adjacent facet normals, in radians.
+        It is load-bearing too: it sets the deficit itself once it falls
+        below the plateau.
 
     Returns
     -------

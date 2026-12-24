@@ -70,10 +70,12 @@ def compression_ratio(
 
     Parameters
     ----------
-    initial_density_ratio, compressed_density_ratio
-        The two densities, each as a multiple of the same reference;
-        both strictly positive, and the compressed one strictly the
-        larger.
+    initial_density_ratio
+        The initial density as a multiple of a reference; strictly
+        positive.
+    compressed_density_ratio
+        The compressed density as a multiple of the same reference;
+        strictly greater than the initial one.
 
     Returns
     -------
@@ -110,10 +112,12 @@ def planar_compressed_thickness_cm(
     initial_thickness_cm
         Slab thickness before the plate arrives, in centimetres;
         strictly positive.
-    initial_density_ratio, compressed_density_ratio
-        The fuel density before and at peak compression, each as a
-        multiple of the same reference; the compressed one strictly the
-        larger.
+    initial_density_ratio
+        The fuel density before compression, as a multiple of a
+        reference.
+    compressed_density_ratio
+        The fuel density at peak compression, as a multiple of the same
+        reference; strictly greater than the initial one.
 
     Returns
     -------
